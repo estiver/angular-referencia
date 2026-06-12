@@ -1,0 +1,26 @@
+.lifecycle-demo {
+  background: #17202a;
+  border-radius: 8px;
+  color: #f8fafc;
+  margin: 24px 0;
+  padding: 20px;
+}
+
+.lifecycle-demo span {
+  color: #ffcf70;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.lifecycle-demo h2 {
+  margin: 0 0 8px;
+}
+
+.lifecycle-demo p {
+  color: #cad6e2;
+  line-height: 1.5;
+  margin: 0;
+}

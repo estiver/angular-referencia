@@ -1,0 +1,16 @@
+<section class="page-title">
+  <p>Mapa rapido</p>
+  <h1>Conceitos principais demonstrados no codigo</h1>
+</section>
+
+<app-lifecycle-demo label="Demonstração com logs no console" />
+
+<section class="concept-grid">
+  @for (concept of concepts; track concept.title) {
+    <app-concept-card
+      [area]="concept.area"
+      [title]="concept.title"
+      [description]="concept.description"
+    />
+  }
+</section>

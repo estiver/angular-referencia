@@ -1,0 +1,19 @@
+<header class="app-header">
+  <a class="brand" routerLink="/">
+    <span class="brand-mark">A</span>
+    <span>
+      <strong>Angular Referencia</strong>
+      <small>Conceitos essenciais em uma app funcional</small>
+    </span>
+  </a>
+
+  <nav class="main-nav" aria-label="Navegacao principal">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Painel</a>
+    <a routerLink="/tarefas" routerLinkActive="active">Tarefas</a>
+    <a routerLink="/conceitos" routerLinkActive="active">Conceitos</a>
+  </nav>
+</header>
+
+<main class="app-shell">
+  <router-outlet />
+</main>

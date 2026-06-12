@@ -1,0 +1,81 @@
+<section class="tasks-layout">
+  <form class="task-form" [formGroup]="taskForm" (ngSubmit)="addTask()">
+    <div class="section-title">
+      <p>Reactive forms</p>
+      <h1>Cadastro de tarefas de estudo</h1>
+    </div>
+
+    <label>
+      Titulo
+      <input type="text" formControlName="title" placeholder="Ex: Estudar HttpClient" />
+    </label>
+    @if (taskForm.controls.title.touched && taskForm.controls.title.invalid) {
+      <small class="error">Informe ao menos 4 caracteres.</small>
+    }
+
+    <label>
+      Conceito
+      <select formControlName="concept">
+        <option>Componentes</option>
+        <option>Router</option>
+        <option>Services</option>
+        <option>Forms</option>
+        <option>Templates</option>
+      </select>
+    </label>
+
+    <label>
+      Estimativa em horas
+      <input type="number" formControlName="estimate" min="1" max="24" />
+    </label>
+    @if (taskForm.controls.estimate.touched && taskForm.controls.estimate.invalid) {
+      <small class="error">Use um valor entre 1 e 24.</small>
+    }
+
+    <button type="submit">Adicionar tarefa</button>
+  </form>
+
+  <section class="task-list">
+    <div class="list-toolbar">
+      <div>
+        <p>Signals</p>
+        <h2>Lista filtravel</h2>
+      </div>
+      <select [value]="filter()" (change)="filter.set($any($event.target).value)">
+        <option value="all">Todos</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status | statusLabel }}</option>
+        }
+      </select>
+    </div>
+
+    @if (filteredTasks().length > 0) {
+      <div class="rows">
+        @for (task of filteredTasks(); track task.id) {
+          <article class="task-row">
+            <div>
+              <span [appStatusTone]="task.status">{{ task.status | statusLabel }}</span>
+              <h3>{{ task.title }}</h3>
+              <p>{{ task.concept }} - {{ task.estimate }}h</p>
+            </div>
+
+            <div class="row-actions">
+              <select
+                [value]="task.status"
+                (change)="updateStatus(task, $any($event.target).value)"
+                [attr.aria-label]="'Alterar status de ' + task.title"
+              >
+                @for (status of statuses; track status) {
+                  <option [value]="status">{{ status | statusLabel }}</option>
+                }
+              </select>
+              <button type="button" class="danger" (click)="removeTask(task)">Remover</button>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="empty">Nenhuma tarefa encontrada para este filtro.</p>
+    }
+  </section>
+</section>

@@ -1,0 +1,162 @@
+.tasks-layout {
+  align-items: start;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 360px minmax(0, 1fr);
+}
+
+.task-form,
+.task-list {
+  background: #ffffff;
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.section-title p,
+.list-toolbar p {
+  color: #b33434;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.section-title h1,
+.list-toolbar h2 {
+  color: #182230;
+  font-size: 1.45rem;
+  margin: 0 0 18px;
+}
+
+label {
+  color: #344456;
+  display: grid;
+  font-weight: 700;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+input,
+select {
+  background: #f8fafc;
+  border: 1px solid #cbd5df;
+  border-radius: 6px;
+  color: #17202a;
+  font: inherit;
+  min-height: 42px;
+  padding: 9px 10px;
+}
+
+button {
+  background: #1d4f91;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 10px 14px;
+}
+
+.task-form button {
+  margin-top: 18px;
+  width: 100%;
+}
+
+.danger {
+  background: #a63a3a;
+}
+
+.error {
+  color: #a63a3a;
+  display: block;
+  margin-top: 6px;
+}
+
+.list-toolbar {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+}
+
+.task-row {
+  align-items: center;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.task-row h3 {
+  margin: 10px 0 5px;
+}
+
+.task-row p {
+  color: #647386;
+  margin: 0;
+}
+
+.row-actions {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.status-pill {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 8px;
+}
+
+.status-todo {
+  background: #f1f5f9;
+  color: #425466;
+}
+
+.status-doing {
+  background: #fff2cc;
+  color: #765b12;
+}
+
+.status-done {
+  background: #dff4e8;
+  color: #1f6f43;
+}
+
+.empty {
+  background: #f8fafc;
+  border: 1px dashed #cbd5df;
+  border-radius: 8px;
+  color: #647386;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .tasks-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .list-toolbar,
+  .task-row,
+  .row-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,36 @@
+<section class="page-heading">
+  <p>Projeto de estudo</p>
+  <h1>Uma referencia Angular pequena, navegavel e alteravel.</h1>
+  <a routerLink="/tarefas">Abrir tarefas</a>
+</section>
+
+<section class="stats-grid" aria-label="Resumo">
+  <article>
+    <span>Total</span>
+    <strong>{{ total() }}</strong>
+  </article>
+  <article>
+    <span>Concluidas</span>
+    <strong>{{ completed() }}</strong>
+  </article>
+  <article>
+    <span>Horas restantes</span>
+    <strong>{{ remainingEstimate() }}</strong>
+  </article>
+  <article>
+    <span>Progresso</span>
+    <strong>{{ progress() }}%</strong>
+  </article>
+</section>
+
+<section class="reference-panel">
+  <div>
+    <h2>O que este projeto demonstra</h2>
+    <p>
+      A aplicacao usa componentes standalone, rotas lazy-loaded, signals,
+      computed values, injecao de dependencia, forms reativos, pipe, diretiva,
+      guard e resolver.
+    </p>
+  </div>
+  <a routerLink="/conceitos">Ver mapa de conceitos</a>
+</section>
